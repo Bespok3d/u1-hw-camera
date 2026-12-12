@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.14-pre
+
+- The plugin now lists everything it does on the printer, so a printer that checks a plugin's
+  permission list installs it.
+
 ## 0.1.13
 
 - On printer firmware 2.1.0 a frozen built-in camera now comes back by itself. That firmware can
