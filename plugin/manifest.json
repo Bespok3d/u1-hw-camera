@@ -28,9 +28,7 @@
     "variables": []
   },
   "permissions": [
-    "init.autostart",
     "managed-service",
-    "nginx.location",
     "restart",
     "udev-rule"
   ],

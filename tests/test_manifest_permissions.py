@@ -6,6 +6,7 @@ from pathlib import Path
 MANIFEST = json.loads(
     (Path(__file__).resolve().parent.parent / "plugin/manifest.json").read_text(encoding="utf-8")
 )
+NEEDED_PERMISSIONS = ["managed-service", "restart", "udev-rule"]
 AUTOSTART_FOLDER = "$BESPOK3D/etc/init.d/autostart/"
 UDEV_RULES_FOLDER = "/etc/udev/rules.d/"
 PRINTER_SERVICE_RESTARTS = (
@@ -31,3 +32,7 @@ def test_its_udev_rule_is_on_the_permission_list():
 def test_restarting_printer_services_is_on_the_permission_list():
     assert set(PRINTER_SERVICE_RESTARTS) <= set(MANIFEST["stop"])
     assert "restart" in MANIFEST["permissions"]
+
+
+def test_the_permission_list_holds_only_what_the_plugin_does():
+    assert MANIFEST["permissions"] == NEEDED_PERMISSIONS

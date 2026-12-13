@@ -4,6 +4,7 @@
 
 - The plugin now lists everything it does on the printer, so a printer that checks a plugin's
   permission list installs it.
+- The permission list no longer lists names the printer does not know.
 
 ## 0.1.13
 
