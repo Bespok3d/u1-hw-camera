@@ -295,6 +295,23 @@ static int v4l2_capture_release_frame(v4l2_capture_t *ctx, struct v4l2_buffer *b
     return 0;
 }
 
+/* While nobody reads, the capture loop takes one frame per idle wait, so the driver keeps every
+   buffer filled with a frame up to one wait old per buffer. A snapshot asked for after a quiet
+   spell would get the oldest of them. Handing them all back makes the next frame read at most one
+   frame interval old. -1 on a failure that ends the capture, 0 once the queue is empty. */
+static int v4l2_capture_drop_queued_frames(v4l2_capture_t *ctx)
+{
+    struct v4l2_buffer queued_buffer;
+    struct v4l2_plane planes[V4L2_MAX_PLANES];
+    int dequeue_result;
+
+    while ((dequeue_result = v4l2_capture_read_frame(ctx, &queued_buffer, planes)) > 0) {
+        if (v4l2_capture_release_frame(ctx, &queued_buffer) < 0)
+            return -1;
+    }
+    return dequeue_result;
+}
+
 static void v4l2_capture_close(v4l2_capture_t *ctx)
 {
     for (unsigned int i = 0; i < ctx->n_buffers; i++) {

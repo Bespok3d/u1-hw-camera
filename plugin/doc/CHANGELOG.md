@@ -5,6 +5,10 @@
 - The plugin now lists everything it does on the printer, so a printer that checks a plugin's
   permission list installs it.
 - The permission list no longer lists names the printer does not know.
+- A USB camera plugged in while the printer is on now starts streaming a few seconds later.
+  Before, it only started at the next boot.
+- A snapshot taken after the camera sat unwatched now shows that moment. Before, the first one
+  showed a picture a few seconds old, so timelapses could catch the wrong moment.
 
 ## 0.1.13
 

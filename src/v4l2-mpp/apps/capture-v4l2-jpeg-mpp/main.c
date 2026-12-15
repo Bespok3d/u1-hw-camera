@@ -327,6 +327,8 @@ int main(int argc, char *argv[])
         if (!encoded_any && idle_ms > 0) {
             sock_ctx_t *socks[] = { &jpeg_sock, &mjpeg_sock, &h264_sock, NULL };
             sock_wait_fds(socks, idle_ms);
+            if (v4l2_capture_drop_queued_frames(&v4l2) < 0)
+                goto error_stop;
         }
     }
 
